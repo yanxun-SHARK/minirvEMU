@@ -4,9 +4,7 @@
 #include <stdio.h>
 #include <stdint.h>
 
-
-static FILE *pf = NULL;
-
+extern FILE *pf;
 
 #define file_open(filename, mode) \
 do { \
@@ -15,6 +13,7 @@ do { \
         printf("文件打开成功，文件名：%s\n", (filename)); \
     } else { \
         printf("文件打开失败，文件名：%s\n", (filename)); \
+        assert(0);\
     } \
 } while(0)
 

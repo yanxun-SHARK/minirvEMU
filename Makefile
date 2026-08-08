@@ -1,9 +1,9 @@
-CFLAGS=-g -O2 -Wall -Wextra -Isrc -rdynamic -DNDEBUG $(OPTFLAGS)
-LIBS=-ldl $(OPTLIBS)
+CFLAGS+=-g -O2 -Wall -Wextra -Isrc -rdynamic -DNDEBUG $(OPTFLAGS)
+#LIBS=-ldl $(OPTLIBS)
 PREFIX?=/usr/local
 
-SOURCES=$(wildcard src/**/*.c src/*.c)
-OBJECTS=$(patsubst %.c,%.o,$(SOURCES))
+SRCS=$(wildcard src/**/*.c src/*.c)
+OBJECTS=$(patsubst %.c,%.o,$(SRCS))
 
 TEST_SRC=$(wildcard tests/*_tests.c)
 TESTS=$(patsubst %.c,%,$(TEST_SRC))
@@ -30,13 +30,13 @@ build:
 	@mkdir -p bin
 
 # The Unit Tests
-.PHONY: tests
-tests: $(TESTS)         
-	bash ./tests/runtests.sh
+#.PHONY: tests
+#tests: $(TESTS)         
+#	bash ./tests/runtests.sh
 
 
-$(TESTS): $(TARGET)       
-	$(CC) $(CFLAGS) $@.c $(TARGET) $(LIBS) -o $@
+#$(TESTS): $(TARGET)       
+#	$(CC) $(CFLAGS) $@.c $(TARGET) $(LIBS) -o $@
 
 valgrind:
 	VALGRIND="valgrind --log-file=/tmp/valgrind-%p.log" $(MAKE)
@@ -57,4 +57,6 @@ install: all
 BADFUNCS='[^_.>a-zA-Z0-9](str(n?cpy|n?cat|xfrm|n?dup|str|pbrk|tok|_)|stpn?cpy|a?sn?printf|byte_)'
 check:
 	@echo Files with potentially dangerous functions.
-	@egrep $(BADFUNCS) $(SOURCES) || true
+	@egrep $(BADFUNCS) $(SRCS) || true
+NAME = minirvEMU
+include $(AM_HOME)/Makefile 
