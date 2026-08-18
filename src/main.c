@@ -19,7 +19,7 @@ int main()
         return -1;
     }
     
-    file_open("/home/yanxun_shark/projects/minirvEMU/bin/log-minirv-logisim.bin", "rb");
+    file_open("/home/yanxun_shark/projects/minirvEMU/bin/vgad.bin", "rb");
     if (pf) {
         memset(ram, 0, sizeof(ram));
         memset(rom, 0, sizeof(rom));
@@ -54,14 +54,14 @@ int main()
         
         switch(state)
         {
-            case OD_add:   oder_add();  printf("add\ncode:%#08x\n", code);break;
-            case OD_addi:  oder_addi(); printf("addi\ncode:%#08x\n", code);break;
-            case OD_jalr:  oder_jalr(); printf("jalr\ncode:%#08x\n", code);break;
-            case OD_lui:   oder_lui();  printf("lui\ncode:%#08x\n", code);break;
-            case OD_lw:    oder_lw();   printf("lw\ncode:%#08x\n", code);break;
-            case OD_lbu:   oder_lbu();  printf("lbu\ncode:%#08x\n", code);break;
-            case OD_sw:    oder_sw();   printf("sw\ncode:%#08x\n", code);break;
-            case OD_sb:    oder_sb();   printf("sb\ncode:%#08x\n", code);break;
+            case OD_add:   oder_add();  /*printf("add\ncode:%#08x\n", code);*/break;
+            case OD_addi:  oder_addi(); /*printf("addi\ncode:%#08x\n", code);*/break;
+            case OD_jalr:  oder_jalr(); /*printf("jalr\ncode:%#08x\n", code);*/break;
+            case OD_lui:   oder_lui();  /*printf("lui\ncode:%#08x\n", code);*/break;
+            case OD_lw:    oder_lw();   /*printf("lw\ncode:%#08x\n", code);*/break;
+            case OD_lbu:   oder_lbu();  /*printf("lbu\ncode:%#08x\n", code);*/break;
+            case OD_sw:    oder_sw();   /*printf("sw\ncode:%#08x\n", code);*/break;
+            case OD_sb:    oder_sb();   /*printf("sb\ncode:%#08x\n", code);*/break;
             default: printf("未知指令 code:%#08x\n", code); break;
         }
         
@@ -109,7 +109,7 @@ int main()
             if (rd_l != 0) rd[rd_l] = RAM_out;
         }
 
-        printf("pc: %#08x, rd[%d]=%#x\n", pc4, rd_l, rd[rd_l]);
+//        printf("pc: %#08x, rd[%d]=%#x\n", pc4, rd_l, rd[rd_l]);
     }
     
     file_close();
