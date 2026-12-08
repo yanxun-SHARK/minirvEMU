@@ -1,0 +1,6 @@
+/build/
+/src/*.o
+/src/*.d
+/bin/vga_custom.bin
+/.venv/
+__pycache__/
